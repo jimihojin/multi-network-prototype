@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<!--
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">🗼 One-Click Enable / Disable</div>
+  </div>
+  <div class="card-body">
+    <form action="/api/control/enable" method="post" class="combo-form">
+      <div class="combo-grid">
+        <div>
+          <label>Radio (One-Click)</label>
+          <select name="radio">
+            {% for r in radios %}
+              <option value="{{ r }}">{{ r }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label>Core (One-Click)</label>
+          <select name="core">
+            {% for c in cores %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn btn-dark" type="submit">📶 Enable</button>
+        </div>
+      </div>
+    </form>
+
+    <form action="/api/control/disable_all" method="post" class="inline">
+      <button class="btn btn-danger" type="submit">⏻ Disable All</button>
+    </form>
+  </div>
+</section>
+-->
+
+<section class="card" style="margin-top:16px;">
+  <div class="card-header">
+    <div class="card-title">📡 Radios</div>
+  </div>
+  <div class="card-body">
+    <table class="dev-table">
+      <thead>
+        <tr><th>Name</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for r in radios %}
+        {% set enabled = state['radios'][r]['enabled'] %}
+        <tr>
+          <td>{{ r }}</td>
+          <td>
+            {% if enabled %}
+              <span class="badge on">Enabled</span>
+            {% else %}
+              <span class="badge off">Disabled</span>
+            {% endif %}
+          </td>
+          <td class="row-actions">
+            <!-- Enable -->
+            <form action="/api/control/radio/enable" method="post">
+              <input type="hidden" name="name" value="{{ r }}">
+              <button class="btn btn-dark" type="submit" {% if enabled %}disabled{% endif %}>Enable</button>
+            </form>
+            <!-- Disable -->
+            <form action="/api/control/radio/disable" method="post">
+              <input type="hidden" name="name" value="{{ r }}">
+              <button class="btn btn-light" type="submit" {% if not enabled %}disabled{% endif %}>Disable</button>
+            </form>
+              <!-- EMS 링크 버튼 -->
+            <a class="btn btn-ems" href="{{ state['radios'][r]['ems'] }}"
+                target="_blank" rel="noopener">EMS</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px;">
+  <div class="card-header">
+    <div class="card-title">🧠 Cores</div>
+  </div>
+  <div class="card-body">
+    <table class="dev-table">
+      <thead>
+        <tr><th>Name</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for c in cores %}
+        {% set enabled = state['cores'][c]['enabled'] %}
+        <tr>
+          <td>{{ c }}</td>
+          <td>
+            {% if enabled %}
+              <span class="badge on">Enabled</span>
+            {% else %}
+              <span class="badge off">Disabled</span>
+            {% endif %}
+          </td>
+          <td class="row-actions">
+            <!-- Enable -->
+            <form action="/api/control/core/enable" method="post">
+              <input type="hidden" name="name" value="{{ c }}">
+              <button class="btn btn-dark" type="submit" {% if enabled %}disabled{% endif %}>Enable</button>
+            </form>
+            <!-- Disable -->
+            <form action="/api/control/core/disable" method="post">
+              <input type="hidden" name="name" value="{{ c }}">
+              <button class="btn btn-light" type="submit" {% if not enabled %}disabled{% endif %}>Disable</button>
+            </form>
+            <!-- EMS 링크 버튼 -->
+            <a class="btn btn-ems" href="{{ state['cores'][c]['ems'] }}"
+                target="_blank" rel="noopener">EMS</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>다중네트워크 망관제 프로토타입</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- HTMX (선택) : 부분 갱신/비동기 폼에 사용할 수 있습니다 -->
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1>다중네트워크 망관제 프로토타입</h1>
+    <nav class="tabs">
+      <a href="/" class="{{ 'active' if request.url.path == '/' else '' }}">대시보드</a>
+      <a href="/events" class="{{ 'active' if request.url.path.startswith('/events') else '' }}">이벤트 로그</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

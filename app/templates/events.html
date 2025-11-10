@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<!--
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">🗒️ 이벤트 로그</div>
+    </div>
+    <div class="card-body">
+      {% if events %}
+        <ul class="log-list">
+          {% for e in events %}
+            <li>{{ e }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>기록된 이벤트가 없습니다.</p>
+      {% endif %}
+    </div>
+  </section>
+  -->
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">🗒️ 이벤트 로그</div>
+    </div>
+    <div class="card-body">
+      {% if events %}
+        <!-- 여기 스타일이 핵심! -->
+        <div class="log-container">
+          <ul class="log-list">
+            {% for e in events %}
+              <li>{{ e }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <p>기록된 이벤트가 없습니다.</p>
+      {% endif %}
+    </div>
+  </section>
+
+{% endblock %}

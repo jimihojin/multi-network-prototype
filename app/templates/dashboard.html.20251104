@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">🗼 One-Click Enable / Disable</div>
+    </div>
+
+    <div class="card-body">
+      <!-- 전체 리다이렉트 폼(간단) -->
+      <form action="/enable" method="post" class="grid">
+        <div>
+          <label>Radio</label>
+          <select name="radio">
+            {% for r in radios %}
+              <option value="{{ r }}">{{ r }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label>Core</label>
+          <select name="core">
+            {% for c in cores %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-dark" type="submit">
+            <span class="icon">📶</span> Enable
+          </button>
+        </div>
+      </form>
+
+      <form action="/disable_all" method="post" class="inline">
+        <button class="btn btn-danger" type="submit">
+          <span class="icon">⏻</span> Disable All
+        </button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
